@@ -1,0 +1,564 @@
+{
+ "info": {
+  "name": "ClearSky-Rice API (BD532)",
+  "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+  "description": "Test scenarios for section 4.2. Set baseUrl (default http://localhost:8000) and sampleWithSar / sampleNoSar to names from GET /v1/samples. File uploads use paths relative to the repository root (Settings > Working directory)."
+ },
+ "variable": [
+  {
+   "key": "baseUrl",
+   "value": "http://localhost:8000"
+  },
+  {
+   "key": "sampleWithSar",
+   "value": "sample_sar_dark"
+  },
+  {
+   "key": "sampleNoSar",
+   "value": "sample_nosar"
+  },
+  {
+   "key": "requestId",
+   "value": ""
+  }
+ ],
+ "item": [
+  {
+   "name": "0 Service",
+   "item": [
+    {
+     "name": "Health",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/health",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "health"
+       ]
+      },
+      "description": "Service is up and a model is loaded."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('200', () => pm.response.to.have.status(200));",
+         "pm.test('model loaded', () => pm.expect(pm.response.json().model_loaded).to.eql(true));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Model info",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/model",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "model"
+       ]
+      },
+      "description": "Version, parameters and validation scores of the deployed model."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('200', () => pm.response.to.have.status(200));",
+         "pm.test('6 bands', () => pm.expect(pm.response.json().input_bands.length).to.eql(6));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "List samples",
+     "request": {
+      "method": "GET",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/samples",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "samples"
+       ]
+      },
+      "description": "Sample chips bundled with the service."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('200', () => pm.response.to.have.status(200));",
+         "pm.test('has samples', () => pm.expect(pm.response.json().length).to.be.above(0));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "1 Scenario: shadowed chip with Sentinel-1",
+   "item": [
+    {
+     "name": "Restore sample with SAR",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/restore/sample/{{sampleWithSar}}",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "restore",
+        "sample",
+        "{{sampleWithSar}}"
+       ]
+      },
+      "description": "Normal case: dark shadow, SAR available."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "pm.test('200', () => pm.response.to.have.status(200));",
+         "pm.test('uses SAR', () => pm.expect(j.chip.has_sar).to.eql(true));",
+         "pm.test('far-lit unchanged', () => pm.expect(j.result.far_lit_pixels_changed).to.eql(0));",
+         "pm.test('confidence sums to 1', () => pm.expect(j.confidence.high + j.confidence.medium + j.confidence.low).to.be.closeTo(1, 1e-6));",
+         "pm.test('previews are PNG', () => pm.expect(j.previews.rgb_after).to.match(/^data:image\\/png;base64,/));",
+         "pm.test('warning overlay preview', () => pm.expect(j.previews.confidence_overlay).to.match(/^data:image\\/png;base64,/));",
+         "pm.collectionVariables.set('requestId', j.request_id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Download as GeoTIFF (Level 1)",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/restore/sample/{{sampleWithSar}}?output=geotiff",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "restore",
+        "sample",
+        "{{sampleWithSar}}"
+       ],
+       "query": [
+        {
+         "key": "output",
+         "value": "geotiff"
+        }
+       ]
+      },
+      "description": "Same chip returned as a GeoTIFF (6 restored bands + confidence) for QGIS/ArcGIS."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('200', () => pm.response.to.have.status(200));",
+         "pm.test('is a GeoTIFF', () => pm.expect(pm.response.headers.get('Content-Type')).to.eql('image/tiff'));",
+         "pm.test('is georeferenced', () => pm.expect(pm.response.headers.get('X-Georeferenced')).to.eql('true'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Feedback: use",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/feedback",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "feedback"
+       ]
+      },
+      "description": "Analyst accepts the restored image.",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"request_id\": \"{{requestId}}\", \"verdict\": \"use\"}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('201', () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "2 Scenario: no Sentinel-1, with explanation",
+   "item": [
+    {
+     "name": "Restore sample without SAR + explain",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/restore/sample/{{sampleNoSar}}?explain=true",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "restore",
+        "sample",
+        "{{sampleNoSar}}"
+       ],
+       "query": [
+        {
+         "key": "explain",
+         "value": "true"
+        }
+       ]
+      },
+      "description": "Fallback case: no SAR within 12 days; ask for the explanation."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "pm.test('200', () => pm.response.to.have.status(200));",
+         "pm.test('no SAR', () => pm.expect(j.chip.has_sar).to.eql(false));",
+         "pm.test('explanation text', () => pm.expect(j.explanation.text).to.include('Core shadow'));",
+         "pm.collectionVariables.set('requestId', j.request_id);"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Same chip with SAR withheld (A1)",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/restore/sample/{{sampleWithSar}}?drop_sar=true",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "restore",
+        "sample",
+        "{{sampleWithSar}}"
+       ],
+       "query": [
+        {
+         "key": "drop_sar",
+         "value": "true"
+        }
+       ]
+      },
+      "description": "Graceful degradation: the SAR chip with SAR removed."
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "const j = pm.response.json();",
+         "pm.test('200', () => pm.response.to.have.status(200));",
+         "pm.test('SAR removed', () => pm.expect(j.chip.has_sar).to.eql(false));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Feedback: wrong region",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/feedback",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "feedback"
+       ]
+      },
+      "description": "Analyst marks an area as wrong (thin cloud).",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"request_id\": \"{{requestId}}\", \"verdict\": \"wrong_region\", \"reason\": \"thin_cloud\", \"bbox\": [100, 120, 180, 220]}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('201', () => pm.response.to.have.status(201));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "3 Scenario: upload and invalid inputs",
+   "item": [
+    {
+     "name": "Upload a chip file",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/restore",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "restore"
+       ]
+      },
+      "description": "Upload samples/sample_nosar.npz as a user file, ask for arrays.",
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "file",
+         "type": "file",
+         "src": "samples/sample_nosar.npz"
+        },
+        {
+         "key": "return_arrays",
+         "value": "true",
+         "type": "text"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('200', () => pm.response.to.have.status(200));",
+         "pm.test('arrays returned', () => pm.expect(pm.response.json().arrays.format).to.eql('npz'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Wrong file type (415)",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/restore",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "restore"
+       ]
+      },
+      "description": "A text file instead of .npz.",
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "file",
+         "type": "file",
+         "src": "README.md"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('415', () => pm.response.to.have.status(415));",
+         "pm.test('code', () => pm.expect(pm.response.json().error.code).to.eql('UNSUPPORTED_MEDIA_TYPE'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Wrong number of bands (422)",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/restore",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "restore"
+       ]
+      },
+      "description": "samples/bad_bands.npz has 4 bands.",
+      "body": {
+       "mode": "formdata",
+       "formdata": [
+        {
+         "key": "file",
+         "type": "file",
+         "src": "samples/bad_bands.npz"
+        }
+       ]
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('422', () => pm.response.to.have.status(422));",
+         "pm.test('code', () => pm.expect(pm.response.json().error.code).to.eql('INVALID_BANDS'));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Unknown sample (404)",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/restore/sample/does_not_exist",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "restore",
+        "sample",
+        "does_not_exist"
+       ]
+      },
+      "description": ""
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('404', () => pm.response.to.have.status(404));"
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "name": "Feedback with bad verdict (422)",
+     "request": {
+      "method": "POST",
+      "header": [],
+      "url": {
+       "raw": "{{baseUrl}}/v1/feedback",
+       "host": [
+        "{{baseUrl}}"
+       ],
+       "path": [
+        "v1",
+        "feedback"
+       ]
+      },
+      "description": "",
+      "body": {
+       "mode": "raw",
+       "raw": "{\"request_id\": \"{{requestId}}\", \"verdict\": \"maybe\"}",
+       "options": {
+        "raw": {
+         "language": "json"
+        }
+       }
+      }
+     },
+     "event": [
+      {
+       "listen": "test",
+       "script": {
+        "type": "text/javascript",
+        "exec": [
+         "pm.test('422', () => pm.response.to.have.status(422));",
+         "pm.test('code', () => pm.expect(pm.response.json().error.code).to.eql('VALIDATION_ERROR'));"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

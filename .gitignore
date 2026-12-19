@@ -1,0 +1,27 @@
+# Training data (chips are large; see README for how to obtain them)
+data/chips/
+data/raw/
+data/*.npz
+
+# Model weights and experiment tracking (large binary files)
+runs/
+runs_r2/
+mlflow.db
+mlruns/
+
+# Large zip bundles (backups / transfer archives, not needed to run the project)
+*.zip
+
+# Large generated demo/output files
+results_r2/batch/*.npz
+newman_report*.json
+results_r2/newman_report*.json
+results_r2/newman_report_ensemble.json
+
+# Intermediate working files
+incoming/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Keep: samples/, results*/ summaries (excluding the above), postman/, tools/, clearsky/, api/, tests/, notebooks/, docs/

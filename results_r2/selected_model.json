@@ -1,0 +1,14 @@
+{
+ "run": "geo_prior_q_s42",
+ "config": "geo_prior_q",
+ "version": "v5 PAWICH-Geo + hybrid + ratio prior + quality",
+ "n_params": 6714177,
+ "seed": "42",
+ "val_macro": 6.678939332398206,
+ "val_core_sam": 7.716764011177303,
+ "val_ndvi_mae": 0.09216195717453957,
+ "val_ndvi_mae_macro": 0.08208262010935753,
+ "far_lit_change": 0.0,
+ "train_min": 41.928578253587084,
+ "run_id": "e4e59ef7bd554fa7b6d90e1f9d1716e8"
+}

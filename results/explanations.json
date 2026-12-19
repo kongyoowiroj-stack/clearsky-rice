@@ -1,0 +1,167 @@
+{
+ "physics_share_val": 0.4776298999786377,
+ "cases": [
+  {
+   "core_pixels": 6613,
+   "shadow_fraction": 0.0820465087890625,
+   "mean_P_core": 0.9647262692451477,
+   "has_sar": true,
+   "ndvi_before_core": 0.26735082268714905,
+   "ndvi_after_core": 0.28516921401023865,
+   "mean_L_core_by_band": {
+    "B2": 0.44591477513313293,
+    "B3": 0.4296765625476837,
+    "B4": 0.4044279456138611,
+    "B8": 0.3908688426017761,
+    "B11": 0.3705277144908905,
+    "B12": 0.3577365279197693
+   },
+   "brightening_core": 3.004476547241211,
+   "physics_share_of_change": 0.6964056491851807,
+   "confidence": {
+    "low": 0.0,
+    "medium": 0.0,
+    "high": 1.0
+   },
+   "far_lit_pixels_changed": 0,
+   "top_inputs": [
+    {
+     "input": "B4",
+     "share": 0.3482005000114441,
+     "direction": "raises NDVI"
+    },
+    {
+     "input": "B8",
+     "share": 0.28565412759780884,
+     "direction": "lowers NDVI"
+    },
+    {
+     "input": "B2",
+     "share": 0.12617908418178558,
+     "direction": "lowers NDVI"
+    },
+    {
+     "input": "B11",
+     "share": 0.12009694427251816,
+     "direction": "raises NDVI"
+    },
+    {
+     "input": "darkness_D",
+     "share": 0.03980383276939392,
+     "direction": "raises NDVI"
+    }
+   ],
+   "text": "Core shadow covers 6,613 pixels (mean shadow strength P = 0.96). The model estimated that these pixels received about 33% of the normal light, so it brightened them about x3.0 on average. 70% of the change came from this physical light correction and 30% from the learned correction. NDVI in the shadow moved from 0.27 to 0.29. Inputs that moved this NDVI most: B4 (35%, raises NDVI), B8 (29%, lowers NDVI), B2 (13%, lowers NDVI). Sentinel-1 radar was available. Confidence of restored pixels: high 100%, medium 0%, low 0%. Pixels far from the shadow changed: 0.",
+   "file": "korat_urban_20250609T033539_k0.npz",
+   "sar_withheld": false
+  },
+  {
+   "core_pixels": 12674,
+   "shadow_fraction": 0.18158340454101562,
+   "mean_P_core": 0.7503343820571899,
+   "has_sar": true,
+   "ndvi_before_core": 0.5637754201889038,
+   "ndvi_after_core": 0.5932848453521729,
+   "mean_L_core_by_band": {
+    "B2": 0.9089081287384033,
+    "B3": 0.9045224189758301,
+    "B4": 0.898546576499939,
+    "B8": 0.8908836841583252,
+    "B11": 0.8747085332870483,
+    "B12": 0.8656690120697021
+   },
+   "brightening_core": 1.1457445621490479,
+   "physics_share_of_change": 0.2775304913520813,
+   "confidence": {
+    "low": 0.0,
+    "medium": 0.0,
+    "high": 1.0
+   },
+   "far_lit_pixels_changed": 0,
+   "top_inputs": [
+    {
+     "input": "B8",
+     "share": 0.5945616364479065,
+     "direction": "raises NDVI"
+    },
+    {
+     "input": "B4",
+     "share": 0.29090240597724915,
+     "direction": "lowers NDVI"
+    },
+    {
+     "input": "darkness_D",
+     "share": 0.037480130791664124,
+     "direction": "raises NDVI"
+    },
+    {
+     "input": "B12",
+     "share": 0.029881002381443977,
+     "direction": "lowers NDVI"
+    },
+    {
+     "input": "B3",
+     "share": 0.018261894583702087,
+     "direction": "raises NDVI"
+    }
+   ],
+   "text": "Core shadow covers 12,674 pixels (mean shadow strength P = 0.75). The model estimated that these pixels received about 87% of the normal light, so it brightened them about x1.1 on average. 28% of the change came from this physical light correction and 72% from the learned correction. NDVI in the shadow moved from 0.56 to 0.59. Inputs that moved this NDVI most: B8 (59%, raises NDVI), B4 (29%, lowers NDVI), darkness_D (4%, raises NDVI). Sentinel-1 radar was available. Confidence of restored pixels: high 100%, medium 0%, low 0%. Pixels far from the shadow changed: 0.",
+   "file": "ubon_rice_20241004T032601_k2.npz",
+   "sar_withheld": false
+  },
+  {
+   "core_pixels": 11368,
+   "shadow_fraction": 0.1605682373046875,
+   "mean_P_core": 0.8557314276695251,
+   "has_sar": false,
+   "ndvi_before_core": 0.6073381304740906,
+   "ndvi_after_core": 0.7649400234222412,
+   "mean_L_core_by_band": {
+    "B2": 0.7725366353988647,
+    "B3": 0.7609185576438904,
+    "B4": 0.7436419725418091,
+    "B8": 0.7279444336891174,
+    "B11": 0.6976633667945862,
+    "B12": 0.680994987487793
+   },
+   "brightening_core": 1.528293490409851,
+   "physics_share_of_change": 0.4423701763153076,
+   "confidence": {
+    "low": 0.0547888528912638,
+    "medium": 0.036086450400415145,
+    "high": 0.9091246967083211
+   },
+   "far_lit_pixels_changed": 0,
+   "top_inputs": [
+    {
+     "input": "B8",
+     "share": 0.621809720993042,
+     "direction": "raises NDVI"
+    },
+    {
+     "input": "B4",
+     "share": 0.11203909665346146,
+     "direction": "lowers NDVI"
+    },
+    {
+     "input": "B2",
+     "share": 0.07691090553998947,
+     "direction": "raises NDVI"
+    },
+    {
+     "input": "darkness_D",
+     "share": 0.05578827112913132,
+     "direction": "raises NDVI"
+    },
+    {
+     "input": "B3",
+     "share": 0.041284963488578796,
+     "direction": "raises NDVI"
+    }
+   ],
+   "text": "Core shadow covers 11,368 pixels (mean shadow strength P = 0.86). The model estimated that these pixels received about 65% of the normal light, so it brightened them about x1.5 on average. 44% of the change came from this physical light correction and 56% from the learned correction. NDVI in the shadow moved from 0.61 to 0.76. Inputs that moved this NDVI most: B8 (62%, raises NDVI), B4 (11%, lowers NDVI), B2 (8%, raises NDVI). No Sentinel-1 image within 12 days. Confidence of restored pixels: high 91%, medium 4%, low 5%. Pixels far from the shadow changed: 0.",
+   "file": "khitchakut_forest_20210513T032541_k2.npz",
+   "sar_withheld": true
+  }
+ ]
+}

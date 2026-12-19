@@ -1,0 +1,117 @@
+{
+ "test_summary": [
+  {
+   "model": "ensemble",
+   "core_sam": 5.6088,
+   "ndvi_mae": 0.072,
+   "excess_sam": 1.2981,
+   "chips": 50.0
+  },
+  {
+   "model": "geo_prior_q_s42",
+   "core_sam": 5.7618,
+   "ndvi_mae": 0.0723,
+   "excess_sam": 1.4511,
+   "chips": 50.0
+  },
+  {
+   "model": "round1_geo_hybrid_s42_bal-land_type",
+   "core_sam": 6.074,
+   "ndvi_mae": 0.0756,
+   "excess_sam": 1.7633,
+   "chips": 50.0
+  },
+  {
+   "model": "ratio_baseline",
+   "core_sam": 7.7049,
+   "ndvi_mae": 0.1042,
+   "excess_sam": 3.3942,
+   "chips": 50.0
+  }
+ ],
+ "paired": {
+  "core_sam": [
+   {
+    "vs": "geo_prior_q_s42",
+    "chips": 50,
+    "mean_diff": 0.152988,
+    "ci95_low": 0.0633,
+    "ci95_high": 0.250704,
+    "ref_better_share": 0.62,
+    "p_wilcoxon": 0.005758,
+    "p_holm": 0.005758
+   },
+   {
+    "vs": "round1_geo_hybrid_s42_bal-land_type",
+    "chips": 50,
+    "mean_diff": 0.465197,
+    "ci95_low": 0.337936,
+    "ci95_high": 0.59105,
+    "ref_better_share": 0.9,
+    "p_wilcoxon": 0.0,
+    "p_holm": 0.0
+   },
+   {
+    "vs": "ratio_baseline",
+    "chips": 50,
+    "mean_diff": 2.096063,
+    "ci95_low": 1.482263,
+    "ci95_high": 2.802508,
+    "ref_better_share": 0.9,
+    "p_wilcoxon": 0.0,
+    "p_holm": 0.0
+   }
+  ],
+  "ndvi_mae": [
+   {
+    "vs": "geo_prior_q_s42",
+    "chips": 50,
+    "mean_diff": 0.000344,
+    "ci95_low": -0.001632,
+    "ci95_high": 0.002463,
+    "ref_better_share": 0.52,
+    "p_wilcoxon": 0.708952,
+    "p_holm": 0.708952
+   },
+   {
+    "vs": "round1_geo_hybrid_s42_bal-land_type",
+    "chips": 50,
+    "mean_diff": 0.003586,
+    "ci95_low": 0.001018,
+    "ci95_high": 0.006125,
+    "ref_better_share": 0.7,
+    "p_wilcoxon": 0.004178,
+    "p_holm": 0.008357
+   },
+   {
+    "vs": "ratio_baseline",
+    "chips": 50,
+    "mean_diff": 0.032277,
+    "ci95_low": 0.018624,
+    "ci95_high": 0.048154,
+    "ref_better_share": 0.8,
+    "p_wilcoxon": 0.0,
+    "p_holm": 0.0
+   }
+  ]
+ },
+ "confidence": {
+  "val": {
+   "low": 12.040660666070657,
+   "medium": 5.190218117914423,
+   "high": 5.148135661383375,
+   "ordering_ok": true
+  },
+  "test": {
+   "low": 9.670341103154154,
+   "medium": 5.138652818886045,
+   "high": 4.207758929072245,
+   "ordering_ok": true
+  }
+ },
+ "seconds_per_chip": {
+  "single": 0.04,
+  "ensemble": 0.08
+ },
+ "device": "cuda"
+}

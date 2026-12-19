@@ -1,0 +1,24 @@
+{
+ "model": "ratio_baseline",
+ "split": "test",
+ "chips": 50,
+ "mean_core_sam": 7.704867995743947,
+ "mean_core_ergas": 61.114905471801755,
+ "mean_core_psnr": 22.347252379257476,
+ "mean_ndvi_mae": 0.10424893856048584,
+ "far_lit_max_change": 0.0,
+ "by_land_type": {
+  "cropland": {
+   "core_sam": 9.6844,
+   "ndvi_mae": 0.1433
+  },
+  "forest": {
+   "core_sam": 7.1185,
+   "ndvi_mae": 0.0933
+  },
+  "urban": {
+   "core_sam": 7.8968,
+   "ndvi_mae": 0.1053
+  }
+ }
+}

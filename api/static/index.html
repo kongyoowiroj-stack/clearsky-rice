@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearSky-Rice</title>
+<style>
+  :root { --ink:#1f2328; --quiet:#5b636b; --line:#d0d7de; --accent:#2f6fde; --good:#4caf50; --warn:#f2b705; --bad:#d64541; --none:#c8c8c8; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, "Noto Sans Thai", sans-serif; color:var(--ink); background:#f6f8fa; }
+  header { display:flex; justify-content:space-between; align-items:center; padding:12px 20px; background:#fff; border-bottom:1px solid var(--line); }
+  header b { font-size:18px; } header span { color:var(--quiet); font-size:13px; }
+  main { display:grid; grid-template-columns: 240px 1fr 260px; gap:16px; padding:16px; }
+  section { background:#fff; border:1px solid var(--line); border-radius:8px; padding:12px; }
+  h3 { margin:0 0 8px; font-size:15px; }
+  .sample { border:1px solid var(--line); border-radius:6px; padding:8px; margin-bottom:8px; cursor:pointer; font-size:13px; }
+  .sample.sel { border:2px solid var(--accent); background:#eef4ff; }
+  .muted { color:var(--quiet); font-size:12px; }
+  .tabs button { border:1px solid var(--line); background:#fff; border-radius:14px; padding:4px 12px; margin-right:6px; cursor:pointer; }
+  .tabs button.on { border-color:var(--accent); background:#eef4ff; }
+  .pair { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:10px; }
+  .pair img { width:100%; image-rendering:pixelated; border:1px solid var(--line); border-radius:4px; background:#eee; min-height:120px; }
+  .explain { background:#f3f4f6; border-radius:6px; padding:10px; margin-top:12px; font-size:13px; line-height:1.5; }
+  .legend div { display:flex; align-items:center; gap:8px; font-size:13px; margin:4px 0; }
+  .sw { width:12px; height:12px; border-radius:2px; display:inline-block; }
+  .prompt { border:1px solid var(--warn); background:#fff8e1; border-radius:6px; padding:10px; margin-top:10px; font-size:13px; display:none; }
+  .btn { border:1px solid var(--line); background:#fff; border-radius:6px; padding:6px 10px; cursor:pointer; margin:4px 4px 0 0; }
+  .btn.primary { border-color:var(--accent); background:#eef4ff; }
+  .err { color:var(--bad); font-size:13px; white-space:pre-wrap; }
+  label { font-size:13px; display:block; margin-top:6px; }
+  .stats { display:grid; grid-template-columns:repeat(4, 1fr); gap:8px; margin-top:12px; }
+  .stat { background:#f3f4f6; border-radius:6px; padding:8px; text-align:center; }
+  .stat b { display:block; font-size:18px; } .stat span { font-size:11px; color:var(--quiet); }
+  .bar { display:flex; height:10px; border-radius:5px; overflow:hidden; margin:6px 0 2px; background:var(--none); }
+  .bar div { height:100%; }
+</style>
+</head>
+<body>
+<header><b>ClearSky-Rice</b><span id="modelinfo">กำลังโหลดโมเดล…</span></header>
+<main>
+  <section>
+    <h3>ภาพในรอบนี้</h3>
+    <div id="samples" class="muted">กำลังโหลด…</div>
+    <h3 style="margin-top:14px">อัปโหลด chip (.npz)</h3>
+    <input type="file" id="file" accept=".npz">
+    <label><input type="checkbox" id="explain"> อธิบายผล (ช้ากว่า)</label>
+    <label><input type="checkbox" id="nosar"> ทดสอบแบบไม่ใช้ SAR</label>
+    <button class="btn primary" id="go">ฟื้นฟูภาพ</button>
+    <div id="error" class="err"></div>
+  </section>
+  <section>
+    <div class="tabs" id="tabs">
+      <button data-k="rgb" class="on">RGB</button><button data-k="ndvi_after">NDVI</button>
+      <button data-k="confidence_overlay">ซ้อนคำเตือน</button><button data-k="confidence">ความเชื่อมั่น</button>
+      <button data-k="illumination">แสง L</button>
+    </div>
+    <div class="pair">
+      <div><img id="before" alt=""><div class="muted">ก่อน: ภาพเดิม (มีเงา)</div></div>
+      <div><img id="after" alt=""><div class="muted" id="afterlabel">หลัง: ฟื้นฟูแล้ว</div></div>
+    </div>
+    <div class="stats" id="stats" style="display:none">
+      <div class="stat"><b id="s-ndvi">–</b><span>NDVI ในเงา ก่อน → หลัง</span></div>
+      <div class="stat"><b id="s-bright">–</b><span>สว่างขึ้นเฉลี่ยในเงา</span></div>
+      <div class="stat"><b id="s-far">–</b><span>พิกเซลนอกเงาที่เปลี่ยน</span></div>
+      <div class="stat"><b id="s-ms">–</b><span>เวลาประมวลผล</span></div>
+    </div>
+    <div class="explain" id="why">เลือกภาพทางซ้าย แล้วกด "ฟื้นฟูภาพ"</div>
+  </section>
+  <section>
+    <h3>ความเชื่อมั่นในเงา</h3>
+    <div class="bar" id="bar"><div id="b-high" style="background:var(--good);width:0"></div><div id="b-med" style="background:var(--warn);width:0"></div><div id="b-low" style="background:var(--bad);width:0"></div></div>
+    <div class="legend">
+      <div><span class="sw" style="background:var(--good)"></span><span id="c-high">สูง –</span></div>
+      <div><span class="sw" style="background:var(--warn)"></span><span id="c-med">กลาง – (ขอบชิดเมฆ)</span></div>
+      <div><span class="sw" style="background:var(--bad)"></span><span id="c-low">ต่ำ – (เงาเข้มไม่มี SAR, แหล่งน้ำ)</span></div>
+      <div><span class="sw" style="background:var(--none)"></span><span class="muted">ไม่แก้: นอกเงา หรือเป็นเมฆ</span></div>
+    </div>
+    <div class="prompt" id="prompt"><b id="p-title"></b><div>ใช้ภาพนี้ หรือรอรอบถัดไป?</div></div>
+    <div style="margin-top:10px">
+      <button class="btn primary" data-v="use">ใช้ภาพนี้</button>
+      <button class="btn" data-v="reject">ไม่ใช้</button>
+    </div>
+    <h3 style="margin-top:14px">ดาวน์โหลดผล</h3>
+    <button class="btn" id="dl">GeoTIFF (6 แบนด์ + ความเชื่อมั่น)</button>
+    <div class="muted">เปิดได้ใน QGIS / ArcGIS พิกัดตามภาพต้นฉบับ</div>
+    <h3 style="margin-top:14px">แจ้งจุดที่ผิด</h3>
+    <select id="reason"><option value="shadow_misplaced">เงาผิดตำแหน่ง</option><option value="wrong_colour">สีผิด</option>
+      <option value="thin_cloud">มีเมฆบางปน</option><option value="other">อื่น ๆ</option></select>
+    <button class="btn" data-v="wrong_region">ส่ง</button>
+    <div class="muted" id="fbmsg"></div>
+  </section>
+</main>
+<script>
+let current = null, sample = null, layer = "rgb";
+const $ = id => document.getElementById(id);
+async function api(path, opts) {
+  const r = await fetch(path, opts); const j = await r.json();
+  if (!r.ok) throw new Error(`${r.status} ${j.error ? j.error.code + ": " + j.error.message : JSON.stringify(j)}`);
+  return j;
+}
+async function init() {
+  try { const m = await api("/v1/model"); $("modelinfo").textContent = `โมเดล ${m.name} · ${m.version}`; }
+  catch (e) { $("modelinfo").textContent = "ยังไม่มีโมเดล"; }
+  const s = await api("/v1/samples"); $("samples").innerHTML = "";
+  if (!s.length) $("samples").textContent = "ไม่มีตัวอย่างในโฟลเดอร์ samples";
+  s.forEach((x, i) => {
+    const d = document.createElement("div"); d.className = "sample";
+    d.innerHTML = `${x.region || x.name}<div class="muted">${x.height}×${x.width} px · ${x.has_sar ? "มี SAR" : "ไม่มี SAR"}</div>`;
+    d.onclick = () => { document.querySelectorAll(".sample").forEach(e => e.classList.remove("sel")); d.classList.add("sel"); sample = x.name; $("file").value = ""; };
+    $("samples").appendChild(d); if (i === 0) d.click();
+  });
+}
+function show() {
+  if (!current) return;
+  const p = current.previews;
+  $("before").src = p.rgb_before;
+  $("after").src = layer === "rgb" ? p.rgb_after : p[layer];
+  $("afterlabel").textContent = {rgb:"หลัง: ฟื้นฟูแล้ว", ndvi_after:"NDVI หลังฟื้นฟู", illumination:"แสง L (มืด = ถูกบังมาก)", confidence:"ความเชื่อมั่น (เทา = ไม่แก้)", confidence_overlay:"ภาพฟื้นฟู + คำเตือน (แดง = ต่ำ, เหลือง = กลาง)"}[layer];
+}
+async function run() {
+  $("error").textContent = ""; $("why").textContent = "กำลังประมวลผล…";
+  const ex = $("explain").checked, ns = $("nosar").checked;
+  try {
+    if ($("file").files.length) {
+      const fd = new FormData(); fd.append("file", $("file").files[0]); fd.append("explain", ex); fd.append("drop_sar", ns);
+      current = await api("/v1/restore", {method: "POST", body: fd});
+    } else {
+      current = await api(`/v1/restore/sample/${sample}?explain=${ex}&drop_sar=${ns}`, {method: "POST"});
+    }
+  } catch (e) { $("error").textContent = e.message; $("why").textContent = ""; return; }
+  const c = current.confidence, r = current.result;
+  $("c-high").textContent = `สูง ${(100*c.high).toFixed(0)}%`; $("c-med").textContent = `กลาง ${(100*c.medium).toFixed(0)}%`;
+  $("c-low").textContent = `ต่ำ ${(100*c.low).toFixed(0)}% (เงาเข้มไม่มี SAR, แหล่งน้ำ)`;
+  $("c-med").textContent = `กลาง ${(100*c.medium).toFixed(0)}% (ขอบชิดเมฆ)`;
+  $("b-high").style.width = `${100*c.high}%`; $("b-med").style.width = `${100*c.medium}%`; $("b-low").style.width = `${100*c.low}%`;
+  $("stats").style.display = "grid";
+  $("s-ndvi").textContent = r.ndvi_before_core != null ? `${r.ndvi_before_core.toFixed(2)} → ${r.ndvi_after_core.toFixed(2)}` : "–";
+  $("s-bright").textContent = r.brightening_core ? `×${r.brightening_core.toFixed(1)}` : "–";
+  $("s-far").textContent = `${r.far_lit_pixels_changed}`; $("s-ms").textContent = `${(current.processing_ms/1000).toFixed(1)} วินาที`;
+  $("prompt").style.display = c.prompt_user ? "block" : "none";
+  $("p-title").textContent = `พื้นที่ ${(100*c.low).toFixed(0)}% ความเชื่อมั่นต่ำ`;
+  let t = current.explanation ? current.explanation.text :
+    (r.brightening_core ? `ในเงาเพิ่มความสว่างเฉลี่ย ×${r.brightening_core.toFixed(1)} ตามแผนที่แสง L; NDVI ในเงา ${r.ndvi_before_core.toFixed(2)} → ${r.ndvi_after_core.toFixed(2)}` : "ไม่มีแกนเงาในภาพนี้");
+  $("why").textContent = `${t}\nนอกเงา: เปลี่ยน ${r.far_lit_pixels_changed} พิกเซล · ${current.processing_ms} ms · request ${current.request_id}`;
+  show();
+}
+async function download() {
+  $("error").textContent = "";
+  const ns = $("nosar").checked; let r;
+  try {
+    if ($("file").files.length) {
+      const fd = new FormData(); fd.append("file", $("file").files[0]); fd.append("drop_sar", ns); fd.append("output", "geotiff");
+      r = await fetch("/v1/restore", {method: "POST", body: fd});
+    } else {
+      r = await fetch(`/v1/restore/sample/${sample}?drop_sar=${ns}&output=geotiff`, {method: "POST"});
+    }
+    if (!r.ok) { const j = await r.json(); throw new Error(`${r.status} ${j.error ? j.error.code + ": " + j.error.message : ""}`); }
+    const blob = await r.blob(), a = document.createElement("a");
+    const m = (r.headers.get("Content-Disposition") || "").match(/filename="([^"]+)"/);
+    a.href = URL.createObjectURL(blob); a.download = m ? m[1] : "clearsky_restored.tif"; a.click();
+    $("fbmsg").textContent = r.headers.get("X-Georeferenced") === "true" ? "ดาวน์โหลด GeoTIFF แล้ว (มีพิกัด)" : "ดาวน์โหลดแล้ว (ภาพนี้ไม่มีข้อมูลพิกัด)";
+  } catch (e) { $("error").textContent = e.message; }
+}
+async function sendFeedback(v) {
+  if (!current) { $("fbmsg").textContent = "ยังไม่มีผลให้ส่ง feedback"; return; }
+  const body = {request_id: current.request_id, verdict: v};
+  if (v === "wrong_region") body.reason = $("reason").value;
+  try { await api("/v1/feedback", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)});
+        $("fbmsg").textContent = "บันทึก feedback แล้ว ขอบคุณครับ"; }
+  catch (e) { $("fbmsg").textContent = e.message; }
+}
+document.querySelectorAll("#tabs button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.remove("on")); b.classList.add("on"); layer = b.dataset.k; show(); });
+document.querySelectorAll("button[data-v]").forEach(b => b.onclick = () => sendFeedback(b.dataset.v));
+$("go").onclick = run; $("dl").onclick = download;
+init();
+</script>
+</body>
+</html>

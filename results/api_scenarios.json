@@ -1,0 +1,5 @@
+{
+ "scenario 1 (chip with SAR)": "has_sar=True, far_lit_pixels_changed=0, processing_ms=1327, feedback status 201",
+ "scenario 2 (no SAR, explanation)": "has_sar=False, explanation returned",
+ "scenario 3 (bad input)": "status 422, code INVALID_BANDS"
+}

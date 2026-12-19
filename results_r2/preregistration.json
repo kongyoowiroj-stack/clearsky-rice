@@ -1,0 +1,22 @@
+{
+ "written": "2026-11-16 07:14",
+ "experiment": "clearsky-rice-r2",
+ "configs": [
+  "direct",
+  "geo_hybrid",
+  "geo_hybrid_q",
+  "geo_sar_q",
+  "geo_prior_q"
+ ],
+ "seeds": [
+  42,
+  7,
+  2026
+ ],
+ "epochs": 80,
+ "best_epoch": "lowest validation core SAM averaged over land types (macro), per run",
+ "selection": "lowest mean over seeds of the macro validation core SAM; far-lit change 0 for every seed; within 0.05 deg prefer fewer parameters; deployed checkpoint = seed with the median score",
+ "test": "same 50 chips / 4 regions as round 1 (seen once in round 1 - disclosed); used once after selection",
+ "secondary": "noise floor and excess error per chip; paired Wilcoxon + Holm and bootstrap CI vs the selected config",
+ "reason": "round 1: rice worst and NDVI MAE 0.103; date-to-date change on unshadowed pixels explains the error (Spearman 0.52-0.59); harmonisation did not help"
+}

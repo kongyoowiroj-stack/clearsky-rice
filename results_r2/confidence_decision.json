@@ -1,0 +1,31 @@
+{
+ "rule": "adopt the round-2 rule if, on VAL, mean error is low > medium > high and every level holds >= 1% of gate pixels",
+ "adopted": true,
+ "decided_on": "val",
+ "model": "geo_prior_q_s42",
+ "bootstrap": [
+  {
+   "split": "val",
+   "low_minus_medium_ci95": [
+    6.06,
+    7.94
+   ],
+   "medium_minus_high_ci95": [
+    -0.39,
+    0.43
+   ]
+  },
+  {
+   "split": "test",
+   "low_minus_medium_ci95": [
+    3.56,
+    5.8
+   ],
+   "medium_minus_high_ci95": [
+    0.52,
+    1.43
+   ]
+  }
+ ],
+ "when_utc": "2026-11-17T03:31:47.593055+00:00"
+}

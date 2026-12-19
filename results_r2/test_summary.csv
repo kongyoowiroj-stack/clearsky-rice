@@ -1,0 +1,11 @@
+,mean_core_sam,mean_core_sam,mean_ndvi_mae,mean_ndvi_mae,mean_excess_sam,mean_excess_sam,mean_excess_ndvi,mean_excess_ndvi
+,mean,std,mean,std,mean,std,mean,std
+config,,,,,,,,
+direct,5.9816,0.063,0.0751,0.0014,1.6709,0.063,0.0202,0.0014
+geo_hybrid,5.8708,0.0155,0.0741,0.0004,1.5602,0.0155,0.0191,0.0004
+geo_hybrid_q,5.7711,0.035,0.0737,0.0022,1.4604,0.035,0.0187,0.0022
+geo_prior_q,5.7753,0.0415,0.0738,0.0013,1.4646,0.0415,0.0189,0.0013
+geo_sar_q,5.8388,0.0955,0.0725,0.001,1.5281,0.0955,0.0176,0.001
+geo_sar_q (SAR withheld),5.8101,0.1005,0.072,0.001,1.4994,0.1005,0.017,0.001
+non-ML baseline,7.7049,,0.1042,,3.3942,,0.0493,
+round1 geo_hybrid_s42_bal-land_type,6.074,,0.0756,,1.7633,,0.0206,

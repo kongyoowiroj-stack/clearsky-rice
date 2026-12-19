@@ -1,0 +1,13 @@
+{
+ "deployed": "ensemble",
+ "members": [
+  "geo_prior_q_s42",
+  "geo_prior_q_s7",
+  "geo_prior_q_s2026"
+ ],
+ "decided_on": "val",
+ "rule": "adopt the 3-seed ensemble only if its VAL macro core SAM is lower than the deployed seed by more than 0.05 deg",
+ "val_gain_macro_deg": 0.1701538726441214,
+ "single_model_before": "geo_prior_q_s42",
+ "when_utc": "2026-11-17T07:35:08.508878+00:00"
+}

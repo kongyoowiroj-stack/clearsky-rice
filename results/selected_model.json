@@ -1,0 +1,14 @@
+{
+ "run": "geo_hybrid_s42_bal-land_type",
+ "version": "v3 PAWICH-Geo + hybrid",
+ "n_params": 6712449,
+ "val_core_sam": 7.959091304432832,
+ "val_ndvi_mae": 0.09508833915427112,
+ "val_core_ergas": 38.093481312627375,
+ "far_lit_change": 0.0,
+ "train_min": 16.00920528570811,
+ "physics": "True",
+ "balance": "land_type",
+ "run_id": "62ea6adce72a4cffa3671f53b69108cd",
+ "_phys": true
+}

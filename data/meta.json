@@ -1,0 +1,66 @@
+{
+ "scale": 0.3,
+ "bands": [
+  "B2",
+  "B3",
+  "B4",
+  "B8",
+  "B11",
+  "B12"
+ ],
+ "s1_stats_train_only": {
+  "vv": [
+   -8.843006134033203,
+   3.8251707553863525
+  ],
+  "vh": [
+   -16.101524353027344,
+   3.625547170639038
+  ],
+  "r": [
+   -7.258517742156982,
+   2.549849510192871
+  ],
+  "a": [
+   40.040157318115234,
+   2.9366469383239746
+  ]
+ },
+ "region_split": {
+  "phukradueng_forest": "val",
+  "khitchakut_forest": "test",
+  "thongphaphum_forest": "train",
+  "khaosok_forest": "train",
+  "nan_forest": "train",
+  "phitsanulok_rice": "val",
+  "kamphaengphet_rice": "val",
+  "khonkaen_rice": "test",
+  "ubon_rice": "test",
+  "surin_rice": "train",
+  "roiet_tungkula": "train",
+  "phichit_rice": "train",
+  "chainat_rice": "train",
+  "sisaket_rice": "train",
+  "nakhonsawan_rice": "train",
+  "chiangmai_urban": "val",
+  "korat_urban": "test",
+  "udon_urban": "train",
+  "hatyai_urban": "train",
+  "khonkaen_urban": "train"
+ },
+ "source": "Google Earth Engine: S2_SR_HARMONIZED, S2_CLOUD_PROBABILITY, S1_GRD, ESA WorldCover v200",
+ "selection": {
+  "shadow_min": 0.02,
+  "shadow_max": 0.4,
+  "cloud_max": 0.3,
+  "nodata_max": 0.05,
+  "clear_min": 0.9,
+  "max_days": 15,
+  "max_pairs": 3,
+  "min_core_px": 100,
+  "min_valid": 0.6,
+  "s1_max_days": 12,
+  "s1_min_cover": 0.99
+ },
+ "created": "2026-11-21T17:11:42"
+}

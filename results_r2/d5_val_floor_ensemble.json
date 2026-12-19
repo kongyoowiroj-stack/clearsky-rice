@@ -1,0 +1,111 @@
+{
+ "A_val_noise_floor": {
+  "chips": 78.0,
+  "core_sam": 7.958231642885119,
+  "floor_sam": 5.278762062950575,
+  "excess_sam": 2.6794695799345436,
+  "ndvi_mae": 0.09619843983688416,
+  "floor_ndvi": 0.06817210125378691,
+  "excess_ndvi": 0.028026338583097245,
+  "share_chips_floor_sam_over_5.9": 0.3333333333333333,
+  "share_chips_floor_ndvi_over_0.08": 0.28205128205128205,
+  "macro_core_sam": 6.827529751635372,
+  "macro_floor_sam": 4.634959093560884
+ },
+ "A_by_land_type": [
+  {
+   "land_type": "cropland",
+   "core_sam": 9.3438,
+   "floor_sam": 6.032,
+   "excess_sam": 3.3118,
+   "ndvi_mae": 0.11,
+   "floor_ndvi": 0.0754,
+   "excess_ndvi": 0.0346,
+   "chips": 50
+  },
+  {
+   "land_type": "forest",
+   "core_sam": 4.9716,
+   "floor_sam": 3.9174,
+   "excess_sam": 1.0542,
+   "ndvi_mae": 0.0641,
+   "floor_ndvi": 0.0548,
+   "excess_ndvi": 0.0093,
+   "chips": 16
+  },
+  {
+   "land_type": "urban",
+   "core_sam": 6.1672,
+   "floor_sam": 3.9555,
+   "excess_sam": 2.2117,
+   "ndvi_mae": 0.0817,
+   "floor_ndvi": 0.056,
+   "excess_ndvi": 0.0258,
+   "chips": 12
+  }
+ ],
+ "A_by_floor_tercile": [
+  {
+   "floor_tercile": "low floor (stable reference)",
+   "floor_sam": 3.1842,
+   "core_sam": 5.9818,
+   "excess_sam": 2.7976,
+   "ndvi_mae": 0.0678,
+   "chips": 26
+  },
+  {
+   "floor_tercile": "mid floor",
+   "floor_sam": 4.9051,
+   "core_sam": 7.357,
+   "excess_sam": 2.4519,
+   "ndvi_mae": 0.0893,
+   "chips": 26
+  },
+  {
+   "floor_tercile": "high floor (reference changed)",
+   "floor_sam": 7.747,
+   "core_sam": 10.5359,
+   "excess_sam": 2.7889,
+   "ndvi_mae": 0.1315,
+   "chips": 26
+  }
+ ],
+ "B_rule": "adopt the 3-seed ensemble only if its VAL macro core SAM is lower than the deployed seed by more than 0.05 deg",
+ "B_table": [
+  {
+   "model": "ensemble",
+   "val_core_sam": 7.7108,
+   "val_core_sam_macro": 6.6277,
+   "val_ndvi_mae": 0.0936,
+   "far_lit_max_change": 0.0
+  },
+  {
+   "model": "geo_prior_q_s2026",
+   "val_core_sam": 7.8258,
+   "val_core_sam_macro": 6.7632,
+   "val_ndvi_mae": 0.0964,
+   "far_lit_max_change": 0.0
+  },
+  {
+   "model": "geo_prior_q_s42",
+   "val_core_sam": 7.9582,
+   "val_core_sam_macro": 6.8275,
+   "val_ndvi_mae": 0.0962,
+   "far_lit_max_change": 0.0
+  },
+  {
+   "model": "geo_prior_q_s7",
+   "val_core_sam": 7.8679,
+   "val_core_sam_macro": 6.8041,
+   "val_ndvi_mae": 0.0946,
+   "far_lit_max_change": 0.0
+  }
+ ],
+ "B_gain_macro_deg": 0.19986525974902136,
+ "B_adopt": true,
+ "seeds": [
+  "geo_prior_q_s42",
+  "geo_prior_q_s7",
+  "geo_prior_q_s2026"
+ ]
+}

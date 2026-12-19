@@ -1,0 +1,158 @@
+{
+ "geo_prior_q|core_sam|land_type": {
+  "by": "land_type",
+  "groups": 3,
+  "gap_deg": 2.2696304033140056,
+  "gap_ci95": [
+   0.5219064133945106,
+   4.4128112163262445
+  ],
+  "worst_group": "cropland",
+  "best_group": "forest",
+  "worst_best_ratio": 1.4258696553491286,
+  "gain_ratio": 0.7288228358050816
+ },
+ "geo_prior_q|core_sam|region": {
+  "by": "region",
+  "groups": 4,
+  "gap_deg": 4.411255578087885,
+  "gap_ci95": [
+   2.446149851346105,
+   6.696499651458407
+  ],
+  "worst_group": "khonkaen_rice",
+  "best_group": "khitchakut_forest",
+  "worst_best_ratio": 1.9941186675307674,
+  "gain_ratio": 0.5208524178939392
+ },
+ "geo_prior_q|excess_sam|land_type": {
+  "by": "land_type",
+  "groups": 3,
+  "gap_deg": 0.21951071267193645,
+  "gap_ci95": [
+   0.09296430835391228,
+   1.1652049990388147
+  ],
+  "worst_group": "forest",
+  "best_group": "cropland",
+  "worst_best_ratio": 1.1690739402412027,
+  "gain_ratio": 0.7829781950277406
+ },
+ "geo_prior_q|excess_sam|region": {
+  "by": "region",
+  "groups": 4,
+  "gap_deg": 0.7623631254753782,
+  "gap_ci95": [
+   0.3062387769476071,
+   1.9554968531638879
+  ],
+  "worst_group": "ubon_rice",
+  "best_group": "khitchakut_forest",
+  "worst_best_ratio": 1.662707397734876,
+  "gain_ratio": 0.8309810366958273
+ },
+ "geo_hybrid|core_sam|land_type": {
+  "by": "land_type",
+  "groups": 3,
+  "gap_deg": 2.406626425282112,
+  "gap_ci95": [
+   0.6441160142852431,
+   4.53405523531492
+  ],
+  "worst_group": "cropland",
+  "best_group": "forest",
+  "worst_best_ratio": 1.4459343181815456,
+  "gain_ratio": 0.7127941507589923
+ },
+ "geo_hybrid|core_sam|region": {
+  "by": "region",
+  "groups": 4,
+  "gap_deg": 4.487678096848926,
+  "gap_ci95": [
+   2.4903453544866148,
+   6.937269757851322
+  ],
+  "worst_group": "khonkaen_rice",
+  "best_group": "khitchakut_forest",
+  "worst_best_ratio": 1.9991893237638272,
+  "gain_ratio": 0.5039426022481337
+ },
+ "geo_hybrid|excess_sam|land_type": {
+  "by": "land_type",
+  "groups": 3,
+  "gap_deg": 0.08251469070382811,
+  "gap_ci95": [
+   0.0895540592551407,
+   1.2005241902470565
+  ],
+  "worst_group": "forest",
+  "best_group": "cropland",
+  "worst_best_ratio": 1.0549100570568024,
+  "gain_ratio": 0.7899791673449202
+ },
+ "geo_hybrid|excess_sam|region": {
+  "by": "region",
+  "groups": 4,
+  "gap_deg": 0.8335185157819114,
+  "gap_ci95": [
+   0.3293666330105335,
+   2.0115864743189684
+  ],
+  "worst_group": "ubon_rice",
+  "best_group": "khitchakut_forest",
+  "worst_best_ratio": 1.6920941669321476,
+  "gain_ratio": 0.8294868118350871
+ },
+ "round1 geo_hybrid_s42_bal-land_type|core_sam|land_type": {
+  "by": "land_type",
+  "groups": 3,
+  "gap_deg": 2.4634797025990034,
+  "gap_ci95": [
+   0.6889918617776717,
+   4.666961204726405
+  ],
+  "worst_group": "cropland",
+  "best_group": "forest",
+  "worst_best_ratio": 1.4396844771700965,
+  "gain_ratio": 0.6902443075450733
+ },
+ "round1 geo_hybrid_s42_bal-land_type|core_sam|region": {
+  "by": "region",
+  "groups": 4,
+  "gap_deg": 4.5689617131598625,
+  "gap_ci95": [
+   2.5211107064116445,
+   7.095552797768364
+  ],
+  "worst_group": "khonkaen_rice",
+  "best_group": "khitchakut_forest",
+  "worst_best_ratio": 1.9893010048465,
+  "gain_ratio": 0.4795721513557732
+ },
+ "round1 geo_hybrid_s42_bal-land_type|excess_sam|land_type": {
+  "by": "land_type",
+  "groups": 3,
+  "gap_deg": 0.14573137098022504,
+  "gap_ci95": [
+   0.10342760079036481,
+   1.2470422743193474
+  ],
+  "worst_group": "forest",
+  "best_group": "urban",
+  "worst_best_ratio": 1.0885622347860493,
+  "gain_ratio": 0.7984474817016215
+ },
+ "round1 geo_hybrid_s42_bal-land_type|excess_sam|region": {
+  "by": "region",
+  "groups": 4,
+  "gap_deg": 1.0716436166238075,
+  "gap_ci95": [
+   0.4318565409896325,
+   2.2253890029061267
+  ],
+  "worst_group": "ubon_rice",
+  "best_group": "khitchakut_forest",
+  "worst_best_ratio": 1.8049015053197175,
+  "gain_ratio": 0.8298741916058755
+ }
+}

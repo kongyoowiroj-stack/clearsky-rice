@@ -1,0 +1,24 @@
+INFO:     Started server process [108285]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     127.0.0.1:45590 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45600 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45610 - "GET /v1/model HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45614 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45614 - "GET /v1/model HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45614 - "GET /v1/samples HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45614 - "POST /v1/restore/sample/sample_sar_dark HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45614 - "POST /v1/restore/sample/sample_sar_dark?output=geotiff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45614 - "POST /v1/feedback HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45614 - "POST /v1/restore/sample/sample_nosar?explain=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45614 - "POST /v1/restore/sample/sample_sar_dark?drop_sar=true HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45614 - "POST /v1/feedback HTTP/1.1" 201 Created
+INFO:     127.0.0.1:45614 - "POST /v1/restore HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45614 - "POST /v1/restore HTTP/1.1" 415 Unsupported Media Type
+INFO:     127.0.0.1:45614 - "POST /v1/restore HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:45614 - "POST /v1/restore/sample/does_not_exist HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:45614 - "POST /v1/feedback HTTP/1.1" 422 Unprocessable Content
+INFO:     127.0.0.1:36048 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36064 - "GET /v1/model HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36070 - "GET /v1/samples HTTP/1.1" 200 OK
