@@ -78,7 +78,7 @@ because they're large binary files. The trained checkpoint is distributed as a
 **GitHub Release** (or a Google Drive link if it exceeds GitHub's 2GB limit) —
 see the link below.
 
-**Checkpoint download:** [INSERT YOUR RELEASE OR DRIVE LINK HERE]
+**Checkpoint download:** https://github.com/kongyoowiroj-stack/clearsky-rice/releases/tag/v1.0-model
 
 ### Step 1 — Prerequisites
 
